@@ -1,0 +1,9 @@
+{
+  "name": " KEPOS 1.1    BASE DE DATOS",
+  "description": "BASE DE DATOS",
+  "requestFramePermissions": [
+    "bluetooth",
+    "camera",
+    "geolocation"
+  ]
+}

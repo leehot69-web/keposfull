@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KePos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-color': 'var(--brand-color)',
+            'brand-color-dark': 'var(--brand-color-dark)',
+            'brand-color-light': 'var(--brand-color-light)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+
+  <!-- PDF Generation Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Security Library (CryptoJS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+  <!-- Leaflet Maps (Lightweight & Free) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- PWA Manifest and Theme Color -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FF6B00">
+  <link rel="apple-touch-icon" href="https://i.imgur.com/5Fk4Fln.png">
+
+  <style>
+    /* ═══ TEMA BRAND - HEREDA VARIABLES DEL SISTEMA 2025 ═══ */
+    :root,
+    .theme-red,
+    .theme-white {
+      --brand-color: var(--color-primary, #FF6B00);
+      --brand-color-dark: var(--color-primary-hover, #E65100);
+      --brand-color-light: var(--color-primary-light, #FFF3E0);
+      --brand-gradient: linear-gradient(135deg, #FF8F00 0%, #FF6B00 100%);
+      --brand-shadow-color: var(--shadow-glow-primary, rgba(255, 107, 0, 0.15));
+      --brand-text-on-brand-bg: #ffffff;
+      --page-bg-color: var(--surface-base, #F8FAFC);
+      --card-bg-color: var(--surface-elevated, #ffffff);
+      --card-alt-bg-color: var(--surface-inset, #F1F5F9);
+      --text-primary-color: var(--text-primary, #0F172A);
+      --text-secondary-color: var(--text-secondary, #64748B);
+      --text-on-brand-color: #ffffff;
+      --text-on-page-bg-color: var(--text-primary, #0F172A);
+      --border-color: var(--border-color, rgba(0, 0, 0, 0.06));
+    }
+
+    body {
+      font-family: 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--page-bg-color);
+      color: var(--text-primary-color);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Compatibilidad con clases existentes */
+    .bg-brand-gradient {
+      background: var(--brand-gradient);
+    }
+
+    .soft-shadow {
+      box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.06));
+    }
+
+    .active-nav-glow {
+      box-shadow: var(--shadow-glow-primary, 0 4px 15px rgba(255, 107, 0, 0.3));
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Fallback para navegadores sin soporte de color-mix */
+    @supports not (color: color-mix(in srgb, red 50%, blue)) {
+      :root {
+        --color-primary-light: rgba(255, 107, 0, 0.15);
+        --color-primary-glow: rgba(255, 107, 0, 0.4);
+        --color-secondary-light: rgba(59, 130, 246, 0.15);
+        --color-success-light: rgba(16, 185, 129, 0.15);
+        --color-danger-light: rgba(239, 68, 68, 0.15);
+        --color-warning-light: rgba(245, 158, 11, 0.15);
+      }
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "dexie": "https://esm.sh/dexie@3.2.4"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+  <div id="root" class="h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
